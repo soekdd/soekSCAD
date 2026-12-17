@@ -1,5 +1,5 @@
 echo off
-SETLOCAL ENABLEDELAYEDEXPANSION
+SETLOCAL DISABLEDELAYEDEXPANSION
 set outDir=parts
 set cpuNum=8
 set partNum=32
@@ -16,11 +16,11 @@ goto :execEnd
   set /a from = %~n1 * %eachParts%
   set /a to = (%~n1 * %eachParts%) + %eachParts% - 1
   echo %~n1 partLoop start %start% from %from% o %to%
-  start /min /IDLE partLoop.bat %from% %to% %outDir%
+  start "" /min /IDLE "%~dp0partLoop.bat" %from% %to% %outDir%
 goto :eof
 
 :execEnd
   set /a from = (%cpuNum% - 1) * %eachParts%
   set /a to = partNum
   echo %~n1 partLoop start %start% from %from% o %to%
-  start /min /IDLE partLoop.bat %from% %to% %outDir%
+  start "" /min /IDLE "%~dp0partLoop.bat" %from% %to% %outDir%
